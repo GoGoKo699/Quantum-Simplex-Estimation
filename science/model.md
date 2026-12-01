@@ -2,7 +2,7 @@
 
 An empirical frequency vector has three useful properties at once: its entries are nonnegative, they sum to one in every realization, and their expectations equal the underlying probabilities. Ordinary quantum probability estimation can improve precision, but clipping or renormalizing its output generally changes the expectation. The problem here is to retain all three properties while reducing the mean squared error quadratically in the expected coherent source work.
 
-The [construction and proof](simplex-estimator.md) establish this for every finite output alphabet. The accounting includes the conditional states and conditional reflections needed inside the construction. A postselected specimen is never treated as a supplied reversible conditional sampler.
+The [fixed-schedule construction](hard-cap-estimator.md) achieves this for three outcomes under a hard query cap, with a matching covariance lower bound in the black-box model. The [conditional-tree construction and proof](simplex-estimator.md) establish this for every finite output alphabet. The accounting includes the conditional states and conditional reflections needed inside the construction. A postselected specimen is never treated as a supplied reversible conditional sampler.
 
 ## 1. Source and labels
 

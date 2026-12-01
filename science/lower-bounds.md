@@ -1,5 +1,7 @@
 # Matched precision bounds and comparison models
 
+The [hard-cap covariance lower bound](hard-cap-estimator.md#black-box-lower-bound) applies pointwise to uniform exact unbiasedness. It bounds every linear contrast and gives the matching rate for the fixed-schedule estimator. This page treats expected work and the sample-only classical comparison.
+
 The estimator's precision exponent is optimal for fixed output dimension in the declared expected-query model. The distinction from classical sampling is the available experiment: the quantum algorithm can run a source circuit and its inverse coherently, whereas the classical comparison receives independent categorical samples. The following bounds do not separate unrestricted classical and quantum algorithms for an explicitly supplied computational problem.
 
 ## Quantum lower bound with a uniform expected budget

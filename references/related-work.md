@@ -56,4 +56,8 @@ The resulting capability is quantum variance reduction within a known finite cla
 
 These propagation identities are elementary consequences of conditional expectation and the simplex theorem. They do not assert a new mixing principle or an unrestricted trajectory-sampling speedup. Sampling a label directly from the supplied source already takes one source execution. Reusing the same random table in nonlinear powers can introduce bias. The algorithm has unbounded stopping tails, and finite precision or noise requires a separate approximation budget. The [lower-bound discussion](../science/lower-bounds.md) keeps the fixed-dimension precision conclusion separate from the unresolved optimal joint dependence on dimension.
 
+## 6. Fixed clocks under a hard cap
+
+The [hard-cap construction](../science/hard-cap-estimator.md) inherits the scalar clock above and borrows the accept-and-repeat rule of a [Bernoulli race](https://proceedings.mlr.press/v89/schmon19a.html). Schmon, Doucet and Deligiannidis (AISTATS 2019) use that rule to sample a categorical label exactly from weights available through unbiased estimates. Here the algorithm averages the label choice and acceptance coin conditional on all three scalar readouts, returns the resulting probability vector, and terminates the race with one ordinary source draw. The dyadic precision schedule gives a hard original-source query cap and a covariance bound proportional to categorical covariance. Van Apeldoorn's simplex projection and Sidford–Zhang's exact vector debiasing give the different guarantees described in §§1–2.
+
 Bibliographic data are collected in [references.bib](references.bib).
