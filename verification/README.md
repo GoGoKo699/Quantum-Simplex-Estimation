@@ -5,11 +5,12 @@ Run from the repository root:
 ```bash
 python3 -m pip install -r verification/requirements.txt
 OPENBLAS_NUM_THREADS=1 python3 verification/run_all.py
+python3 verification/check_hard_cap.py
 ```
 
 The script writes [finite-report.json](finite-report.json), records its own SHA256 and the scientific files present at the run, and exits with an assertion failure if a checked statement fails. It uses NumPy only. The checked run used Python 3.12.14 and NumPy 2.3.5; exact runtime versions appear in the report. A different output path can be selected with `--output PATH`.
 
-These are deterministic finite-dimensional floating-point calculations. They support the tested statements and detect several load-bearing implementation errors; they do not prove the general theorem, certify priority, establish finite gate synthesis, simulate hardware, or replace a scientific reading of the proofs.
+The hard-cap check enumerates eight small-stage laws with exact rational arithmetic and verifies simplex membership, exact means and the covariance recurrence. It checks the sine-transform moments and recurrence on 480 rare-family cases, including exact zeros and masses down to $`10^{-14}`$, and checks the full fixed query count for all integer scales from 1 through 4096. The remaining checks are deterministic finite-dimensional floating-point calculations. They support the tested statements and detect several load-bearing implementation errors; they do not prove the general theorem, certify priority, establish finite gate synthesis, simulate hardware, or replace a scientific reading of the proofs.
 
 ## What is checked
 

@@ -2,7 +2,7 @@
 
 A source can produce three labels, but its probabilities are unknown. Measuring it repeatedly gives a frequency vector: every entry is nonnegative, the entries sum to one, and their means are correct. The aim here is to keep those properties while reducing the mean-square error quadratically with expected coherent source work. A small coordinate error alone does not ensure this: clipping or renormalizing estimates can change their means.
 
-The single anchor is **Andrew M. Childs, *Lecture Notes on Quantum Algorithms*, 17 April 2025**. Use the [official notes page](https://www.cs.umd.edu/~amchilds/qa/) and its [dated document](https://www.cs.umd.edu/~amchilds/qa/qa.pdf). Page references below are the printed page numbers. The [milestones](milestones.md) organize this project's story; the notes are selective support, not a book-length prerequisite.
+The educational anchor for the conditional-tree route is **Andrew M. Childs, *Lecture Notes on Quantum Algorithms*, 17 April 2025**. Use the [official notes page](https://www.cs.umd.edu/~amchilds/qa/) and its [dated document](https://www.cs.umd.edu/~amchilds/qa/qa.pdf). Page references below are the printed page numbers. The [milestones](milestones.md) organize this project's story; the notes are selective support, not a book-length prerequisite.
 
 ## 1. Selective readings
 
@@ -118,3 +118,9 @@ The minimum positive weight is a second link. Every visited node has $`W_S\ge T^
 The [convex-composition page](../science/convex-composition.md) translates the returned weights into known finite convex combinations and fresh stochastic transition tables. It also gives an explicit counterexample to reusing one table under powers. The [precision page](../science/precision-and-resources.md) explains why a finite execution cap and finite gate synthesis preserve a controlled approximation rather than the full exact ideal claim. These boundaries belong to the theorem's meaning, not to optional implementation details.
 
 Use the [milestones](milestones.md) for the full local-to-global route, or the [science index](../science/README.md) for direct access to the canonical statements and proofs. Research citations in [related work](../references/related-work.md) establish attribution; they are not additional educational anchors.
+
+## 5. A fixed-budget route
+
+For the three-outcome hard-cap result, use Lin Lin's [*Lecture Notes on Quantum Algorithms for Scientific Computation*](https://math.berkeley.edu/~linlin/qasc/qasc_notes.pdf), March 3, 2022. Sections 3.3–3.5 (printed pages 45–52) connect controlled powers to clock measurements. Section 4.2 (pages 57–58) turns the eigenphases of a Grover rotation into probabilities. Apply those operations to each singleton label using the same reversible source. The inherited [sine-clock proof](../science/scalar-clock.md) supplies the bounded readout, exact mean and variance used in the resulting construction.
+
+For [one worked round](https://github.com/GoGoKo699/Bounded-Unbiased-Amplitude-Estimation/blob/main/science/simplex-application.md), use scalar readouts $`X=(1,1/2,0)`$. The three labels receive masses $`(1/3,1/6,0)`$. If the suffix returns label three, it receives the remaining half, giving $`(1/3,1/6,1/2)`$. In the [hard-cap proof](../science/hard-cap-estimator.md), independence of the suffix gives the exact mean, and four rounds at each of the decreasing clock sizes control the squared residual. The [covariance lower bound](../science/hard-cap-estimator.md#black-box-lower-bound) uses a small rotation of the source and the paid query model to check that precision in every direction.

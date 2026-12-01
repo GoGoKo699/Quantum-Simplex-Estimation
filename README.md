@@ -2,7 +2,9 @@
 
 **Can quantum variance reduction return a genuine probability distribution in every run while remaining exactly unbiased?** This project gives a constructive answer for every finite output alphabet, including zero and arbitrarily rare probabilities.
 
-Given a reversible source circuit and its inverse, the algorithm returns a classical random vector $`Z`$ satisfying, for $`d\ge2`$ outcomes and scale $`T\ge1`$,
+With three outcomes, the [hard-cap estimator](science/hard-cap-estimator.md) returns a simplex vector with exact mean and at most $`48T`$ original source or inverse calls. Its covariance is at most $`100(\mathrm{diag}(p)-pp^{\mathsf T})/T^2`$, up to positive-semidefinite order. For $`p=(1-s,sq,s(1-q))`$, the mean-square error is $`O(s/T^2)`$ uniformly in $`q`$. A matching black-box lower bound gives the optimal dependence on the rare mass and the query budget.
+
+Given a reversible source circuit and its inverse, the conditional-tree algorithm returns a classical random vector $`Z`$ satisfying, for $`d\ge2`$ outcomes and scale $`T\ge1`$,
 
 ```math
 Z\in\Delta_d,\qquad
@@ -16,7 +18,9 @@ Here $`\Delta_d`$ is the set of nonnegative $`d`$-coordinate vectors summing to 
 
 At a fixed alphabet size, root mean squared error $`\varepsilon`$ needs $`O_d(\varepsilon^{-1})`$ expected source calls; ordinary categorical sampling needs $`\Theta(\varepsilon^{-2})`$ samples for the same worst-case objective. Quantum multivariate precision and exact unbiased vector estimation are already established. The addition is keeping **positivity, normalization and exact unbiasedness together**. The displayed dependence on $`d`$ is not optimal distribution-estimation complexity.
 
-## How the construction works
+## How the constructions work
+
+The hard-cap construction estimates the three unconditioned marginals with independent bounded sine clocks from [Bounded-Unbiased-Amplitude-Estimation](https://github.com/GoGoKo699/Bounded-Unbiased-Amplitude-Estimation/blob/main/science/simplex-application.md). Each round assigns one third of each clock readout to its label and carries the remaining mass forward. A fixed schedule of shorter clocks reduces the variance of one final categorical draw.
 
 A binary tree splits the total probability mass into label masses. Each node receives a random estimated global weight $`W`$ and chooses its scalar clock in proportion to $`TW`$. A conditional reflection of true subset mass $`s`$ costs $`O(1/s)`$ expected source calls, but exact unbiasedness gives $`\mathbb EW=s`$. The random budget cancels that inverse-mass cost. A minimum positive sine-clock readout separately pays for preparing the conditional specimen. The [proof](science/simplex-estimator.md) includes both parts.
 
@@ -28,6 +32,7 @@ Start with the [scientific route](science/README.md) or the [model and exact the
 
 | To inspect | Read |
 | --- | --- |
+| Hard query cap, rare-outcome covariance and matching lower bound | [Hard-cap estimator](science/hard-cap-estimator.md) |
 | Algorithm, boundary cases, minimum weights and martingale proof | [Simplex estimator](science/simplex-estimator.md) |
 | Exact conditional circuit, coherent controls and reference preservation | [Conditional reflection](science/conditional-reflection.md) |
 | Finite execution cap, gate synthesis, rounding, gates and workspace | [Precision and resources](science/precision-and-resources.md) |
@@ -39,15 +44,16 @@ The convex-range consequence preserves known affine constraints and positivity i
 
 ## Learn the construction
 
-The [learning route](learning/README.md) starts from Andrew M. Childs's *Lecture Notes on Quantum Algorithms*, 17 April 2025. The [source-to-project bridge](learning/anchor-bridge.md) identifies the relevant foundations and supplies the missing links to this construction. The [30-milestone map](learning/milestones.md) follows the argument from reversible sources to the full estimator and its limits.
+The [learning route](learning/README.md) connects the hard-cap construction to Lin Lin's *Lecture Notes on Quantum Algorithms for Scientific Computation* and the conditional tree to Andrew M. Childs's *Lecture Notes on Quantum Algorithms*. The [30-milestone map](learning/milestones.md) links the underlying quantum operations to both guarantees.
 
 ## Reproduce the finite checks
 
 ```bash
 python3 verification/run_all.py
+python3 verification/check_hard_cap.py
 ```
 
-The [verification guide](verification/README.md) lists dependencies and the finite scope. It checks scalar moments with complex source garbage, complete finite tree laws, the actual controlled LCU and retry Kraus maps, and fresh-versus-reused stochastic tables. Floating-point checks support their tested cases; analytical proofs establish the uniform theorems.
+The [verification guide](verification/README.md) lists dependencies and the finite scope. It checks scalar moments with complex source garbage, complete finite tree laws, the actual controlled LCU and retry Kraus maps, fresh-versus-reused stochastic tables, and the hard-cap moments and query count. Floating-point checks support their tested cases; analytical proofs establish the uniform theorems.
 
 ## Scope
 

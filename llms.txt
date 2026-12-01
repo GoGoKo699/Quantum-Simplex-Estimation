@@ -1,11 +1,13 @@
 # Quantum Simplex Estimation
 
-This repository studies exactly unbiased classical probability-vector estimates whose every realization lies in the simplex. Fixed-alphabet mean squared error decreases quadratically with expected paid reversible-source queries. The algorithm has unbounded stopping-time tails; finite capped versions have controlled bias. Do not claim optimal dimension dependence or an end-to-end hardware advantage.
+This repository studies exactly unbiased classical probability-vector estimates whose every realization lies in the simplex. The three-outcome fixed schedule has a hard original-source query cap and exact ideal unbiasedness. The conditional tree gives a general finite-alphabet result with an expected query bound and unbounded stopping-time tails; its truncated implementation has controlled bias. Do not claim optimal dimension dependence or an end-to-end hardware advantage.
 
 ## Reading by purpose
 
+- Three outcomes under a hard query cap, with matching directional covariance: science/hard-cap-estimator.md and verification/check_hard_cap.py.
+
 - Story and headline: README.md and science/README.md.
-- Study route: learning/README.md, the Childs (17 April 2025) bridge in learning/anchor-bridge.md, and the fixed project map M01–M30 in learning/milestones.md.
+- Study route: learning/README.md, the Lin Lin (March 3, 2022) and Childs (17 April 2025) sections in learning/anchor-bridge.md, and the fixed project map M01–M30 in learning/milestones.md.
 - Exact source/access/output model and theorem: science/model.md.
 - Full algorithm and unbiasedness, zero-mass, minimum-weight, martingale-error and expected-query proofs: science/simplex-estimator.md.
 - Inherited scalar sine-clock circuit and moment proof: science/scalar-clock.md.
