@@ -67,7 +67,7 @@ The sum over levels is at most $`(1040/51)\sigma_w^2/K^2`$, using $`4\beta^4=64/
 
 ## Black-box lower bound
 
-Fix an admissible source $`U`$ with $`\psi=U|0\rangle`$ and known label projectors $`\Pi_i`$. For a fixed direction $`w`$, define $`H=\sum_i w_i\Pi_i`$. Then $`\mu=\langle\psi|H|\psi\rangle`$ and $`\|(H-\mu)\psi\|^2=\sigma_w^2`$. When $`\sigma_w>0`$, set $`v=(H-\mu)\psi/\sigma_w`$ and consider the unitary path
+Fix an admissible source $`U`$ with $`\psi=U|0\rangle`$ and known label projectors $`\Pi_i`$. For a fixed direction $`w`$, define $`H=\sum_i w_i\Pi_i`$. Then $`\mu=\langle\psi|H|\psi\rangle`$ and $`\lVert(H-\mu)\psi\rVert^2=\sigma_w^2`$. When $`\sigma_w>0`$, set $`v=(H-\mu)\psi/\sigma_w`$ and consider the unitary path
 
 ```math
 U_t=\exp\bigl(t[|v\rangle\langle\psi|-|\psi\rangle\langle v|]\bigr)U .
@@ -75,7 +75,7 @@ U_t=\exp\bigl(t[|v\rangle\langle\psi|-|\psi\rangle\langle v|]\bigr)U .
 
 This path passes through the actual input oracle at $`t=0`$. Its prepared state has derivative $`v`$ there, so the true mean of $`w`$ has derivative $`2\sigma_w`$. The derivatives of $`U_t`$ and $`U_t^\dagger`$ each have operator norm one.
 
-For a protocol with at most $`N`$ queries on every execution, defer adaptive measurements and pad finished branches with identity slots. This mathematical representation allows coherent choice between $`U_t`$, its inverse and identity within a single slot. Each slot has derivative norm at most one. Differentiating the product of the slots and source-independent operations gives a normalized final state $`\Phi_t`$ with $`\|\dot\Phi_0\|\le N`$. Dilate the output measurement so $`w^{\mathsf T}Z`$ is a fixed observable $`F`$. Exact unbiasedness along the path gives
+For a protocol with at most $`N`$ queries on every execution, defer adaptive measurements and pad finished branches with identity slots. This mathematical representation allows coherent choice between $`U_t`$, its inverse and identity within a single slot. Each slot has derivative norm at most one. Differentiating the product of the slots and source-independent operations gives a normalized final state $`\Phi_t`$ with $`\lVert\dot\Phi_0\rVert\le N`$. Dilate the output measurement so $`w^{\mathsf T}Z`$ is a fixed observable $`F`$. Exact unbiasedness along the path gives
 
 ```math
 2\sigma_w
