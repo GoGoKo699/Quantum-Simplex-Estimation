@@ -2,7 +2,7 @@
 
 **Can quantum variance reduction return a genuine probability distribution in every run while remaining exactly unbiased?** This project gives a constructive answer for every finite output alphabet, including zero and arbitrarily rare probabilities.
 
-With three outcomes, the [hard-cap estimator](science/hard-cap-estimator.md) returns a simplex vector with exact mean and at most $`48T`$ original source or inverse calls. Its covariance is at most $`100(\operatorname{diag}(p)-pp^{\mathsf T})/T^2`$, up to positive-semidefinite order. For $`p=(1-s,sq,s(1-q))`$, the mean-square error is $`O(s/T^2)`$ uniformly in $`q`$. A matching black-box lower bound gives the optimal dependence on the rare mass and the query budget.
+With three outcomes, the [hard-cap estimator](science/hard-cap-estimator.md) returns a simplex vector with exact mean and at most $`48T`$ original source or inverse calls. Its covariance is at most $`100(\mathrm{diag}(p)-pp^{\mathsf T})/T^2`$, up to positive-semidefinite order. For $`p=(1-s,sq,s(1-q))`$, the mean-square error is $`O(s/T^2)`$ uniformly in $`q`$. A matching black-box lower bound gives the optimal dependence on the rare mass and the query budget.
 
 Given a reversible source circuit and its inverse, the conditional-tree algorithm returns a classical random vector $`Z`$ satisfying, for $`d\ge2`$ outcomes and scale $`T\ge1`$,
 
